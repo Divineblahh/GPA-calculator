@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student's Data</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Student's Data</h2>
+    <input type="text" placeholder="Enter name" />
+    <input type="text" placeholder="Matric number" maxlength="10" oninput="detectDept(this)" />
+    <input type="text" class="dept" placeholder="—" readonly />
+  </div>
+
+  <table id="gradeTable">
+    <thead>
+      <tr>
+        <th>Course Code</th>
+        <th>Units</th>
+        <th>Score</th>
+        <th>Grade</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" placeholder="Enter code" /></td>
+        <td><input type="number" placeholder="Units" /></td>
+        <td><input type="number" oninput="detectGrade(this)" placeholder="0 - 100" /></td>
+        <td class="grade">—</td>
+        <td><button class="remove-btn" onclick="removeRow(this)">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="btn-container">
+    <button onclick="addRow()">Add Input Row</button>
+    <button onclick="calculateGPA()">Calculate GPA</button>
+  </div>
+
+  <!-- GPA Box -->
+  <div class="gpa-box">
+    <p>Your GPA is: <span id="gpaValue">—</span></p>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
